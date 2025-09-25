@@ -3,9 +3,11 @@ import { Users, UserPlus, Activity, Calendar, ChevronRight, BarChart3, Settings,
 import AddDoctorForm from './AddDoctorForm';
 import ManageUsers from './ManageUsers';
 import PatientManagementModal from '../admin/PatientManagementModal';
-import PatientRecords from '../doctor/PatientRecord';
+
 
 import axios from 'axios';
+import PatientCheckInModal from './PatientCheckInModal';
+import AddReceptionistModal from './AddReceptionistModal';
 
 
 
@@ -14,7 +16,8 @@ const AdminDashboard = () => {
   const [showAddDoctor, setShowAddDoctor] = useState(false);
   const [showManageUsers, setShowManageUsers] = useState(false);
   const [showPatientManagement, setShowPatientManagement] = useState(false);
-  const [showPatientRecord, setShowPatientRecord] = useState(false);
+  const [showPatientCheckIn, setShowPatientCheckIn] = useState(false);
+  const [showAddReception, setShowAddReception] = useState(false);
 
 
 
@@ -157,14 +160,14 @@ const AdminDashboard = () => {
       <UserCheck className="h-6 w-6 text-green-600" />
     </div>
     <div className="flex-1">
-      <h3 className="text-lg font-semibold text-gray-800 mb-1">Patient Check-in</h3>
-      <p className="text-sm text-gray-500">Manage check-ins and waitlist</p>
+      <h3 className="text-lg font-semibold text-gray-800 mb-1">View Patient</h3>
+      <p className="text-sm text-gray-500">View All Patient</p>
     </div>
     <ChevronRight className="h-5 w-5 text-gray-400 group-hover:text-green-600 transition-colors" />
   </div>
 </button>
 <button
-            onClick={() => setShowPatientRecord(true)}
+            onClick={() => setShowPatientCheckIn(true)}
             className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300 text-left group hover:border-purple-300"
           >
             <div className="flex items-center">
@@ -174,6 +177,21 @@ const AdminDashboard = () => {
               <div className="flex-1">
                 <h3 className="text-lg font-semibold text-gray-800 mb-1">View Patient</h3>
                 <p className="text-sm text-gray-500">View and manage all </p>
+              </div>
+              <ChevronRight className="h-5 w-5 text-gray-400 group-hover:text-purple-600 transition-colors" />
+            </div>
+          </button>
+          <button
+            onClick={() => setShowAddReception(true)}
+            className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300 text-left group hover:border-purple-300"
+          >
+            <div className="flex items-center">
+              <div className="p-3 rounded-xl bg-purple-100 group-hover:bg-purple-200 transition-colors mr-4">
+                <Users className="h-6 w-6 text-purple-600" />
+              </div>
+              <div className="flex-1">
+                <h3 className="text-lg font-semibold text-gray-800 mb-1">Add Receptionist</h3>
+                <p className="text-sm text-gray-500">Add Reception </p>
               </div>
               <ChevronRight className="h-5 w-5 text-gray-400 group-hover:text-purple-600 transition-colors" />
             </div>
@@ -235,11 +253,27 @@ const AdminDashboard = () => {
     onClose={() => setShowPatientManagement(false)} 
   />
 )}
-{showPatientRecord && (
-  <PatientRecords 
-    isOpen={showPatientRecord} 
-    onClose={() => setShowPatientRecord(false)} 
+{showPatientCheckIn && (
+  <PatientCheckInModal 
+    isOpen={showPatientCheckIn} 
+    onClose={() => setShowPatientCheckIn(false)} 
   />
+)}
+{showAddReception&& (
+ <AddReceptionistModal 
+    isOpen={showAddReception} 
+    onClose={() => setShowAddReception(false)}
+    onReceptionistAdded={(newReceptionist) => {
+        // Add your logic here for what happens after successful addition
+        console.log('New receptionist added:', newReceptionist);
+        
+        // Example: Refresh the receptionists list
+        // fetchReceptionists(); // Uncomment if you have this function
+        
+        // Example: Show success message
+        // setSuccessMessage('Receptionist added successfully!');
+    }}
+/>
 )}
 
       </div>
